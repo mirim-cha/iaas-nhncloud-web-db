@@ -32,12 +32,15 @@
 ## 🧭 설계 & 보안
 
 **① Reverse Proxy — 외부 노출 지점 단일화**
+
 WEB을 직접 노출하는 대신 HAProxy를 별도 VM으로 분리해 외부 진입점을 하나로 한정. WEB은 HAProxy의 HTTP 8080만 수신하고, Backend Health Check로 비정상 서버를 제외한다.
 
 **② TLS · Private CA — 도메인 신뢰와 TLS Termination**
+
 OpenSSL Private Root CA로 서버 인증서를 SAN 포함 발급하고, Client Trust Store에는 Root CA 인증서만 배포. HAProxy에서 TLS Termination하며 **Private Key는 VM 외부로 반출하지 않는다.**
 
 **③ Defense in Depth — 계층별 접근제어**
+
 공인 IP 미할당으로 인터넷 → WEB·DB 직접 인바운드를 차단하고, 그 위에 Security Group·iptables를 이중 적용. DB 계정은 출발지(WEB)와 권한을 한정한다.
 
 **인바운드 허용 정책** (Security Group · iptables 동일 기준)

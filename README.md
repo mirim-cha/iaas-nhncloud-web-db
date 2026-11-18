@@ -1,6 +1,6 @@
-# 🔐 IaaS 기반 WEB/DB 3-Tier 구축
+# 🔐 IaaS 기반 WEB/DB 구축
 
-> 퍼블릭 클라우드 IaaS 위에 **Reverse Proxy · Private CA · 다중 접근제어**로 3-Tier 웹 서비스를 직접 구축.
+> 퍼블릭 클라우드 IaaS 위에 **Reverse Proxy · Private CA · 다중 접근제어**로 WEB·DB를 분리한 서비스를 직접 구축.
 > Managed 서비스(LB·RDS)와 Docker 없이 모든 소프트웨어를 VM에 직접 설치해, 각 계층의 역할을 밑바닥부터 구현·검증했습니다.
 
 ![Ubuntu](https://img.shields.io/badge/Ubuntu-22.04-E95420?logo=ubuntu&logoColor=white)
